@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vietcombank Cyber Strategy - HUB 2026</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap');
+        
+        : root {
+            --vcb-green: #005a3c;
+            --vcb-dark: #01120f;
+            --vcb-light: #8dc63f;
+            --danger-red: #ff3e3e;
+        }
+
+        body {
+            font-family: 'Lexend', sans-serif;
+            background-color: var(--vcb-dark);
+            color: #e2e8f0;
+            overflow: hidden; /* Khóa cuộn toàn trang */
+            height: 100vh;
+            width: 100vw;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* --- CYBER SECURITY EFFECTS --- */
+        .matrix-bg {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(rgba(1, 18, 15, 0.96), rgba(1, 18, 15, 0.96)),
+                        url('https://www.transparenttextures.com/patterns/carbon-fibre.png');
+            z-index: -1;
+        }
+
+        .grid-overlay {
+            position: absolute;
+            inset: 0;
+            background-image: linear-gradient(rgba(141, 198, 63, 0.03) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(141, 198, 63, 0.03) 1px, transparent 1px);
+            background-size: 3% 3%;
+            z-index: 0;
+        }
+
+        .scan-line {
+            position: absolute;
+            width: 100%; height: 3px;
+            background: linear-gradient(90deg, transparent, var(--vcb-light), transparent);
+            top: 0; animation: scan 12s linear infinite;
+            z-index: 10; opacity: 0.15;
+        }
+
+        @keyframes scan { 0% { top: 0; } 100% { top: 100%; } }
+
+        /* --- PROFESSIONAL TITLE EFFECT --- */
+        .cyber-reveal {
+            opacity: 0;
+            filter: blur(10px);
+            letter-spacing: 10px;
+            animation: reveal 1.5s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+            text-shadow: 0 0 10px rgba(141, 198, 63, 0.6);
+        }
+
+        @keyframes reveal {
+            100% { opacity: 1; filter: blur(0); letter-spacing: 1px; }
+        }
+
+        /* --- DASHBOARD STRUCTURE --- */
+        .dashboard-main {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: 1fr 1fr;
+            gap: 1.5rem;
+            padding: 1.5rem;
+            flex: 1;
+            min-height: 0; /* Quan trọng để flex-item có thể co lại */
+        }
+
+        .panel {
+            background: rgba(2, 30, 25, 0.92);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(141, 198, 63, 0.2);
+            padding: 1.25rem;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            min-height: 0; /* Cho phép nội dung bên trong cuộn */
+        }
+
+        .panel-scroll-content {
+            overflow-y: auto;
+            flex: 1;
+            padding-right: 5px;
+        }
+
+        /* Custom Scrollbar */
+        .panel-scroll-content::-webkit-scrollbar { width: 3px; }
+        .panel-scroll-content::-webkit-scrollbar-track { background: transparent; }
+        .panel-scroll-content::-webkit-scrollbar-thumb { background: var(--vcb-green); border-radius: 10px; }
+
+        .panel::before, .panel::after {
+            content: ''; position: absolute; width: 15px; height: 15px;
+            border-color: var(--vcb-light); border-style: solid; opacity: 0.5;
+        }
+        .panel::before { top: 0; left: 0; border-width: 2px 0 0 2px; }
+        .panel::after { bottom: 0; right: 0; border-width: 0 2px 2px 0; }
+
+        .vcb-logo {
+            background: #ffffff;
+            color: var(--vcb-green);
+            font-weight: 800;
+            font-style: normal;
+            font-size: 1.5rem;
+            padding: 0.4rem 1.5rem;
+            border-radius: 4px;
+            box-shadow: 0 0 20px rgba(255,255,255,0.1);
+        }
+
+        /* --- TIMER --- */
+        .timer-hud {
+            position: fixed;
+            bottom: 4.5rem; right: 2rem;
+            background: rgba(0,0,0,0.9);
+            border: 1px solid var(--vcb-light);
+            padding: 0.5rem 1.25rem;
+            border-radius: 12px;
+            z-index: 100;
+            display: flex; align-items: center; gap: 1rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+        }
+
+        #countdown {
+            font-family: 'Space Mono', monospace;
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: #fff;
+            line-height: 1;
+        }
+
+        .timer-btn {
+            background: none; border: 1px solid rgba(141, 198, 63, 0.4);
+            color: var(--vcb-light); width: 28px; height: 28px;
+            border-radius: 4px; cursor: pointer; transition: 0.2s;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .timer-btn:hover { background: var(--vcb-light); color: var(--vcb-dark); }
+    </style>
+</head>
+<body>
+
+    <div class="matrix-bg"></div>
+    <div class="grid-overlay"></div>
+    <div class="scan-line"></div>
+
+    <!-- HEADER: Chiếm chiều cao cố định -->
+    <header class="w-full bg-[#002d1e]/90 border-b-2 border-[#8dc63f] px-10 py-5 flex justify-between items-center z-50">
+        <div>
+            <div class="text-[11px] font-black text-emerald-400 tracking-[0.5em] uppercase mb-1">
+                HUB 2026 | NGUYỄN HOÀNG CHUNG
+            </div>
+            <h1 class="cyber-reveal text-white font-extrabold text-3xl">
+                Chiến lược Quản trị An toàn Thông tin Vietcombank
+            </h1>
+        </div>
+        <div class="text-right">
+            <div class="vcb-logo">Vietcombank</div>
+            <div class="text-[10px] text-emerald-300 font-bold mt-2 uppercase tracking-widest opacity-80">
+                Strategic IS Management
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN DASHBOARD: Chiếm không gian còn lại -->
+    <main class="dashboard-main">
+        
+        <!-- 01. BỐI CẢNH -->
+        <section class="panel">
+            <h2 class="text-lg font-extrabold text-[#8dc63f] uppercase border-b border-white/10 pb-2 mb-3 flex items-center gap-2">
+                <i class="fas fa-network-wired"></i> 01. Bối cảnh thực tiễn
+            </h2>
+            <div class="panel-scroll-content text-[15px] leading-relaxed text-slate-300">
+                <div class="grid grid-cols-2 gap-3 mb-4">
+                    <div class="bg-white/5 p-3 rounded-lg border border-white/5">
+                        <b class="text-emerald-400 text-xs block mb-1 uppercase tracking-tighter">Hệ sinh thái số</b>
+                        Top 1 vốn hóa; 13M+ KH; 600+ Chi nhánh. <b>>90%</b> giao dịch qua VCB Digibank.
+                    </div>
+                    <div class="bg-white/5 p-3 rounded-lg border border-white/5">
+                        <b class="text-emerald-400 text-xs block mb-1 uppercase tracking-tighter">Hạ tầng ATTT</b>
+                        SOC 24/7; VCI Center (03/2025); AI DigiBot; Team chuyên gia CISM/CISSP/CEH.
+                    </div>
+                </div>
+                <div class="bg-red-900/20 border-l-4 border-red-500 p-3 rounded-r-lg">
+                    <p class="text-red-500 font-bold mb-1"><i class="fas fa-exclamation-triangle mr-1"></i> Rủi ro trọng yếu:</p>
+                    <b>71%</b> tấn công mạng nhắm vào Tài chính. Thiệt hại lừa đảo <b>18.900 tỷ</b> (2024). Deepfake & Ransomware tăng trưởng nóng.
+                </div>
+            </div>
+        </section>
+
+        <!-- 02. LÝ THUYẾT -->
+        <section class="panel">
+            <h2 class="text-lg font-extrabold text-[#8dc63f] uppercase border-b border-white/10 pb-2 mb-3 flex items-center gap-2">
+                <i class="fas fa-project-diagram"></i> 02. Cơ sở lý thuyết & Pháp lý
+            </h2>
+            <div class="panel-scroll-content text-[15px] leading-relaxed text-slate-300">
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <b class="text-emerald-400 text-xs uppercase block mb-2">Khung Quản trị</b>
+                        <ul class="space-y-1.5 list-none">
+                            <li>• Tam giác <b>CIA</b> Core.</li>
+                            <li>• 3 trụ cột <b>People–Process–Tech</b>.</li>
+                            <li>• COBIT 2019 & Strategic Alignment.</li>
+                            <li>• Security by Design Framework.</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <b class="text-emerald-400 text-xs uppercase block mb-2">Tuân thủ & Pháp lý</b>
+                        <ul class="space-y-1.5 list-none">
+                            <li>• Luật ANM 2018 | TT 09/2020-NHNN.</li>
+                            <li>• <b>ISO/IEC 27001:2022</b> (Risk-based).</li>
+                            <li>• PCI DSS | SWIFT | Basel III.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 03. ĐỀ XUẤT -->
+        <section class="panel">
+            <h2 class="text-lg font-extrabold text-[#8dc63f] uppercase border-b border-white/10 pb-2 mb-3 flex items-center gap-2">
+                <i class="fas fa-shield-halved"></i> 03. Phân tích & Đề xuất
+            </h2>
+            <div class="panel-scroll-content text-[15px] leading-relaxed text-slate-300">
+                <div class="bg-emerald-950/40 p-3 border-l-4 border-emerald-500 rounded-r-xl mb-4">
+                    <b>Chiến lược:</b> Nghị quyết 2588-NQ/ĐU & Phong trào <b>"Bình dân học vụ số"</b> xây dựng văn hóa bảo mật từ gốc rễ.
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="bg-white/5 p-3 rounded-lg">
+                        <b class="text-emerald-400 text-xs uppercase block mb-1">Kiến trúc mới</b>
+                        <b>Zero Trust</b> Architecture; Quản lý PAM; AI/ML phát hiện Deepfake & Phishing tự động.
+                    </div>
+                    <div class="bg-white/5 p-3 rounded-lg">
+                        <b class="text-emerald-400 text-xs uppercase block mb-1">Lộ trình 2030</b>
+                        SOC Tier 3 → Data Governance ISO → Maturity Level 4-5 toàn hệ thống.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 04. KẾT LUẬN -->
+        <section class="panel">
+            <h2 class="text-lg font-extrabold text-[#8dc63f] uppercase border-b border-white/10 pb-2 mb-3 flex items-center gap-2">
+                <i class="fas fa-award"></i> 04. Kết luận & Bài học
+            </h2>
+            <div class="panel-scroll-content text-[15px] leading-relaxed text-slate-300">
+                <div class="grid grid-cols-2 gap-4 mb-4">
+                    <div class="p-3 bg-white/5 rounded-lg border border-white/5">
+                        <b class="text-emerald-400 text-xs uppercase block mb-1">Giá trị thực tiễn</b>
+                        Hệ thống hóa QTATTT theo khung HUB; liên kết thực tiễn ngành NH Việt Nam.
+                    </div>
+                    <div class="p-3 bg-white/5 rounded-lg border border-white/5">
+                        <b class="text-emerald-400 text-xs uppercase block mb-1">Tầm nhìn chiến lược</b>
+                        ATTT là <b>Lợi thế cạnh tranh</b>. Văn hóa bảo mật quyết định hiệu quả công nghệ.
+                    </div>
+                </div>
+                <div class="bg-emerald-500/10 p-4 rounded-xl border border-emerald-500/30 text-center text-emerald-400 font-black uppercase tracking-[0.4em] text-[16px] shadow-lg">
+                    Trusted - Secure - Sustainable
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER: Chiều cao cố định -->
+    <footer class="w-full bg-black/60 px-10 py-3 text-gray-500 text-[11px] flex justify-between items-center border-t border-white/5 z-20">
+        <div class="flex gap-10 items-center font-bold tracking-widest uppercase">
+            <span><i class="fas fa-database mr-2 text-emerald-900"></i> Source: Vietcombank | VCS Report 2024</span>
+            <span><i class="fas fa-university mr-2 text-emerald-900"></i> HUB 2026</span>
+        </div>
+        <div class="font-black text-emerald-900 tracking-[0.3em] uppercase">Secure Command Center V1.2</div>
+    </footer>
+
+    <!-- TIMER: Cố định vị trí không che chữ -->
+    <div id="timerContainer" class="timer-hud">
+        <div class="flex flex-col items-start leading-none">
+            <span class="text-[9px] font-black text-emerald-500 tracking-[0.2em] uppercase mb-1">SECURE SESSION</span>
+            <div id="countdown">03:00</div>
+        </div>
+        <div class="flex gap-3">
+            <button id="startBtn" onclick="toggleTimer()" class="timer-btn" title="Phím tắt: Space">
+                <i id="playIcon" class="fas fa-play"></i>
+            </button>
+            <button onclick="resetTimer()" class="timer-btn">
+                <i class="fas fa-redo"></i>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        let timeLeft = 180;
+        let timerId = null;
+        let isRunning = false;
+
+        const display = document.getElementById('countdown');
+        const playIcon = document.getElementById('playIcon');
+        const container = document.getElementById('timerContainer');
+
+        function updateDisplay() {
+            const m = Math.floor(timeLeft / 60);
+            const s = timeLeft % 60;
+            display.textContent = `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+            
+            if (timeLeft <= 30 && timeLeft > 0) {
+                display.style.color = "#ff3e3e";
+                container.style.borderColor = "#ff3e3e";
+            } else if (timeLeft === 0) {
+                display.textContent = "FINISH";
+                display.style.color = "#ff3e3e";
+                clearInterval(timerId);
+            } else {
+                display.style.color = "#fff";
+                container.style.borderColor = "#8dc63f";
+            }
+        }
+
+        function toggleTimer() {
+            if (isRunning) {
+                clearInterval(timerId);
+                playIcon.className = 'fas fa-play';
+                isRunning = false;
+            } else {
+                if (timeLeft <= 0) return;
+                isRunning = true;
+                playIcon.className = 'fas fa-pause';
+                timerId = setInterval(() => {
+                    timeLeft--;
+                    updateDisplay();
+                }, 1000);
+            }
+        }
+
+        function resetTimer() {
+            clearInterval(timerId);
+            timeLeft = 180;
+            isRunning = false;
+            playIcon.className = 'fas fa-play';
+            updateDisplay();
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.code === 'Space') {
+                e.preventDefault();
+                toggleTimer();
+            }
+        });
+
+        updateDisplay();
+    </script>
+</body>
+</html>
